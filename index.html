@@ -5,170 +5,168 @@
 <meta name="viewport"
 content="width=device-width,initial-scale=1,viewport-fit=cover">
 
-<title>PTCG 智能预测器</title>
+<title>PTCG 智能预测器 V6.0</title>
 
 <style>
 *{box-sizing:border-box}
 body{
 margin:0;
-background:#091123;
+background:#080f20;
 color:#edf3ff;
 font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;
-padding:18px 15px 105px;
+padding:16px 14px 110px;
 }
-main{max-width:600px;margin:auto}
+main{max-width:650px;margin:auto}
 h1{
-font-size:26px;
+font-size:25px;
 text-align:center;
-color:#ffda63;
-margin:15px 0 6px
+color:#ffda69;
+margin:17px 0 5px
 }
-.subtitle{
+.sub{
 text-align:center;
+color:#829aba;
 font-size:11px;
 letter-spacing:3px;
-color:#8fa5c8;
-margin-bottom:22px
+margin-bottom:21px
 }
 .card{
-background:#15223b;
-border:1px solid #263a5b;
-border-radius:20px;
-padding:17px;
-margin-bottom:15px
+background:#14213a;
+border:1px solid #263b5c;
+border-radius:19px;
+padding:16px;
+margin-bottom:14px
 }
 .stats{
 display:flex;
-gap:9px;
-margin-bottom:15px
+gap:8px;
+margin-bottom:12px
 }
 .stat{
 flex:1;
-background:#15223b;
+background:#14213a;
+border:1px solid #263b5c;
 border-radius:16px;
-text-align:center;
-padding:16px 4px;
-border:1px solid #263a5b
+padding:15px 3px;
+text-align:center
 }
 .stat b{
 display:block;
-font-size:28px;
+font-size:29px;
 margin-bottom:5px
 }
-.stat small{
-color:#9cacca;
-font-size:12px
-}
-.gold{color:#ffdb69}
-.green{color:#54e9b1}
-.blue{color:#69bbff}
-.red{color:#ff8585}
+.stat small{font-size:12px}
+.gold{color:#ffda69}
+.purple{color:#cf94ff}
+.blue{color:#76c3ff}
+.green{color:#5ae1ac}
+.red{color:#ff9191}
 .title{
-font-weight:700;
 font-size:17px;
-margin-bottom:14px
+font-weight:700;
+margin-bottom:12px
 }
-textarea,input{
-background:#09152a;
-border:1px solid #39567e;
+.note{
+color:#9bafcd;
+font-size:12px;
+line-height:1.8;
+margin:9px 0
+}
+.center{text-align:center}
+textarea,input,select{
 width:100%;
-border-radius:14px;
-padding:15px;
-color:white;
-font-size:20px;
+background:#091429;
+color:#fff;
+border:1px solid #3a5278;
+border-radius:13px;
+font-size:17px;
+padding:13px;
 outline:none;
-font-family:monospace
+font-family:inherit
 }
 textarea{
-min-height:82px;
+min-height:85px;
 resize:vertical
 }
+#input{
+font-size:22px;
+font-family:monospace;
+letter-spacing:2px
+}
 textarea:focus,input:focus{
-border-color:#ffda63
+border-color:#ffda69
 }
 button{
 border:0;
-border-radius:13px;
-font-size:15px;
+border-radius:12px;
+padding:13px 8px;
+color:#fff;
+background:#30496e;
+font-size:14px;
 font-weight:650;
-padding:14px 10px;
-color:white;
-background:#2e466c;
 cursor:pointer;
 touch-action:manipulation
 }
 button:active{opacity:.7}
+.primary{
+display:block;
+width:100%;
+background:linear-gradient(135deg,#ffdf76,#ffae25);
+color:#2d2000;
+font-size:18px;
+padding:16px;
+margin-top:13px
+}
 .actions{
 display:flex;
-gap:9px;
+gap:7px;
 margin-top:12px
 }
 .actions button{flex:1}
-.primary{
-background:linear-gradient(135deg,#ffe783,#ffb52a);
-color:#302000;
-font-size:18px;
-width:100%;
-margin-top:12px;
-padding:16px
+.c2{background:#8447bf}
+.c1{background:#a8751c}
+.c0{background:#345986}
+.danger{background:#73394b}
+.row{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:8px;
+padding:11px 0;
+border-bottom:1px solid #263b5a;
+font-size:13px
 }
-.rare{
-background:linear-gradient(135deg,#bd8119,#a75c0e)
-}
-.normal{
-background:#345c8b
-}
-.danger{
-background:#71394b
-}
-.note{
-color:#91a6c7;
-font-size:12px;
-line-height:1.8;
-margin-top:9px
-}
-.center{text-align:center}
+.row span:last-child{text-align:right}
 .code{
 font-size:25px;
-text-align:center;
+letter-spacing:3px;
 font-weight:750;
-letter-spacing:3px
+text-align:center
 }
-.score{
-font-size:62px;
+.result{
+font-size:27px;
 font-weight:800;
 text-align:center;
-line-height:1.25;
-margin-top:10px
-}
-.level{
-font-size:19px;
-font-weight:700;
-text-align:center;
-margin:5px 0 15px
+margin:14px 0
 }
 .track{
-background:#2c4060;
 height:9px;
+background:#2d405f;
 border-radius:12px;
-overflow:hidden;
-margin-bottom:16px
+margin:5px 0 14px;
+overflow:hidden
 }
 .track div{
 height:100%;
 border-radius:12px
 }
-.row{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:10px;
-padding:11px 0;
-border-bottom:1px solid #293e5d;
-font-size:14px
-}
-.row span:last-child{
-text-align:right
+.tag{
+display:inline-block;
+background:#233c5c;
+padding:6px 10px;
+font-size:11px;
+border-radius:20px;
+color:#8fd8ff
 }
 nav{
 position:fixed;
@@ -176,116 +174,110 @@ bottom:0;
 left:0;
 right:0;
 display:flex;
-background:#101e36;
-padding:9px 7px;
-padding-bottom:calc(9px + env(safe-area-inset-bottom));
-border-top:1px solid #31496a;
+background:#101c33;
+padding:8px 5px;
+padding-bottom:calc(8px + env(safe-area-inset-bottom));
+border-top:1px solid #2b4265;
 z-index:20
 }
 nav button{
 flex:1;
 background:transparent;
-color:#91a7c6;
-padding:12px 2px;
+color:#9aafcc;
+padding:13px 3px;
 font-size:14px
 }
 nav .active{
-color:#ffdb69;
-background:#263956
+background:#263d60;
+color:#ffda69
 }
 #message{
-position:sticky;
-top:5px;
-z-index:10;
-padding:12px;
-border-radius:12px;
-background:#244963;
-font-size:13px;
+display:none;
+position:fixed;
+top:12px;
+left:5%;
+width:90%;
 text-align:center;
-margin-bottom:12px;
-display:none
-}
-#storageWarning{
-color:#ff9b9b;
-font-size:13px;
-line-height:1.6;
-margin-bottom:10px
-}
-summary{
-color:#91b9ef;
+background:#235470;
+padding:15px;
 font-size:14px;
-padding:10px 0
+border-radius:14px;
+z-index:30
 }
-.small{
-font-size:12px;
-padding:10px
+details{margin:12px 0}
+summary{
+color:#9bc9ff;
+font-size:14px;
+cursor:pointer
 }
+table{
+width:100%;
+border-collapse:collapse;
+font-size:12px
+}
+td,th{
+padding:9px 3px;
+text-align:center;
+border-bottom:1px solid #2a3d5a
+}
+td:first-child{
+text-align:left;
+overflow-wrap:anywhere
+}
+th{color:#9eb6d9}
 [hidden]{display:none!important}
 </style>
 </head>
 
 <body>
+
 <main>
 
 <h1>⚡ PTCG 智能预测器</h1>
-<div class="subtitle">SMART ANALYSIS · V5.0</div>
+
+<div class="sub">ADAPTIVE LEARNING · V6.0</div>
 
 <div id="stats" class="stats"></div>
-<div id="storageWarning"></div>
+<div id="status" class="note center"></div>
+<div id="warning" class="red note"></div>
 <div id="message"></div>
 
 <section id="p0">
 
 <div class="card">
-<div class="title">输入卡包编号</div>
+
+<div class="title">🔍 智能编号检测</div>
 
 <textarea id="input"
-inputmode="numeric"
 placeholder="请输入8位编号"
 autocomplete="off"
 spellcheck="false"></textarea>
 
 <div class="note">
-支持批量粘贴，使用换行、空格或逗号分隔。
+支持批量输入，使用空格、换行或逗号分隔。
+残缺样本请在样本库中录入。
 </div>
 
 <button class="primary" onclick="scan()">
-⚡ 开始预测
+⚡ 开始智能预测
 </button>
 
 <div class="actions">
-<button onclick="clearInput()">清空输入</button>
-<button onclick="showPending()">待反馈编号</button>
+<button onclick="clearInput()">清空</button>
+<button onclick="pending()">待反馈编号</button>
 </div>
+
 </div>
 
 <div id="results"></div>
 
 <div class="card">
-<div class="title">评分等级</div>
-
-<div class="row">
-<span class="gold">🟡 高度疑似稀有</span>
-<span>80～100分</span>
-</div>
-
-<div class="row">
-<span style="color:#ce91ff">🟣 偏向稀有</span>
-<span>60～79分</span>
-</div>
-
-<div class="row">
-<span class="blue">🔵 偏向普通</span>
-<span>40～59分</span>
-</div>
-
-<div class="row">
-<span>⚪ 普通</span>
-<span>0～39分</span>
-</div>
-
+<div class="title">模型说明</div>
 <div class="note">
-评分是数学特征匹配分，不是实际出货概率。
+💎 最稀有　🌟 稀有　⚪ 普通<br>
+三档独立学习，不再使用固定加分公式。<br>
+显示的是模型相对匹配分，并非实际开包概率。<br>
+当前样本量较少，预测仅用于实验分析。
 </div>
 </div>
 
@@ -294,30 +286,78 @@ spellcheck="false"></textarea>
 <section id="p1" hidden>
 
 <div class="card">
-<div class="title">📚 样本数据库</div>
 
-<input id="search"
-placeholder="搜索编号"
-oninput="historyView()">
+<div class="title">➕ 直接录入已知样本</div>
+
+<input id="manual"
+placeholder="例如 51504355 或 xxxx4888">
 
 <div class="actions">
-<button onclick="exportData()">导出备份</button>
+<button class="c2" onclick="manualAdd(2)">
+💎 最稀有
+</button>
+<button class="c1" onclick="manualAdd(1)">
+🌟 稀有
+</button>
+<button class="c0" onclick="manualAdd(0)">
+⚪ 普通
+</button>
+</div>
+
+<div class="note">
+支持未知数字使用x表示，至少保留4位已知数字。
+直接录入的样本不计入预测准确率。
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="title">💾 数据管理</div>
+
+<div class="actions">
+<button onclick="exportDB()">导出备份</button>
 <button onclick="openImport()">导入备份</button>
 </div>
 
 <div id="backupArea" hidden>
 <textarea id="backupText"
-style="margin-top:12px;font-size:13px"
-placeholder="在这里粘贴备份数据"></textarea>
+style="font-size:13px;margin-top:12px"></textarea>
+
 <div class="actions">
-<button onclick="copyData()">复制数据</button>
-<button onclick="importData()">确认导入</button>
+<button onclick="copyDB()">复制数据</button>
+<button onclick="importDB()">确认导入</button>
 </div>
 </div>
 
 <div class="note">
-建议定期导出数据并复制到苹果备忘录。
+新版独立数据库，不读取旧版错误样本。
+建议定期导出备份。
 </div>
+
+</div>
+
+<div class="card">
+
+<div class="title">📚 全部样本</div>
+
+<input id="search"
+placeholder="搜索编号"
+oninput="historyView()">
+
+<select id="filter"
+onchange="historyView()"
+style="margin-top:10px">
+
+<option value="all">全部记录</option>
+<option value="2">💎 最稀有</option>
+<option value="1">🌟 稀有</option>
+<option value="0">⚪ 普通</option>
+<option value="partial">残缺样本</option>
+<option value="pending">待反馈</option>
+
+</select>
+
 </div>
 
 <div id="history"></div>
@@ -333,8 +373,8 @@ placeholder="在这里粘贴备份数据"></textarea>
 </section>
 
 <div class="note center">
-PTCG SMART V5.0<br>
-本机计算 · 本地存储 · 实验性预测
+PTCG V6.0 · 本地自适应学习系统<br>
+不上传新增样本 · 建议定期备份
 </div>
 
 </main>
@@ -349,151 +389,243 @@ PTCG SMART V5.0<br>
 <script>
 "use strict";
 
-const KEY="PTCG_WEB_V5";
-const BACKUP="PTCG_WEB_V5_BACKUP";
+// ===================================
+// 基础配置
+// ===================================
 
-const initial=[
-["51504355",1],
-["54004301",1],
-["43722222",1],
-["25005050",1],
-["51502825",1],
+const KEY="PTCG_V6_ADAPTIVE";
+const BACKUP="PTCG_V6_ADAPTIVE_BACKUP";
+
+const LABEL=[
+"⚪ 普通",
+"🌟 稀有",
+"💎 最稀有"
+];
+
+const COLOR=[
+"#73c2ff",
+"#ffd768",
+"#cf94ff"
+];
+
+const $=id=>document.getElementById(id);
+
+const INITIAL=[
+
+["51504355",2],
+["51502825",2],
+["xx004301",2],
+["xxx22222",2],
+["xxxx2500",2],
+["xxxx5060",2],
+["xxxx5600",2],
+
+["49006423",1],
 ["51900630",1],
-["45555277",0],
-["25563005",0]
+["xxxx4888",1],
+
+["40132466",0],
+["45707444",0],
+["50089008",0],
+["49006755",0],
+["49002026",0],
+["24337312",0],
+["25563005",0],
+["45552577",0]
+
 ].map(v=>({
 code:v[0],
 actual:v[1],
-score:null,
-seed:true,
+scores:null,
+prediction:null,
+source:"initial",
 time:null
 }));
 
-const names=[
-"数字和17/24/28",
-"MOD18余17",
-"MOD18余0",
-"5的倍数",
-"尾号重复",
-"ABAB排列",
-"数字和17",
-"数字和24",
-"数字和28",
-"10的倍数",
-"25的倍数",
-"50的倍数",
-"100的倍数",
-"连续三个相同",
-"后四位全部相同",
-"MOD9余8",
-"MOD9余0",
-"偶数尾号"
-];
-
-const original=[
-40,30,25,10,10,10,
-0,0,0,0,0,0,
-0,0,0,0,0,0
-];
-
-const el=id=>document.getElementById(id);
-
 let db=[];
-let model;
+let model=null;
 let current=[];
-let currentPage=0;
+let tab=0;
+let timer=null;
 let persistent=true;
-let timer;
-let locked=false;
+let protectedDB=false;
+let weightPage=0;
 
 function notice(text){
-el("message").textContent=text;
-el("message").style.display="block";
+
+$("message").textContent=text;
+$("message").style.display="block";
+
 clearTimeout(timer);
+
 timer=setTimeout(()=>{
-el("message").style.display="none";
-},3500);
+$("message").style.display="none";
+},3000);
+
 }
+
+function validCode(code){
+
+return /^[0-9x]{8}$/.test(code)&&
+code.replace(/x/g,"").length>=4;
+
+}
+
+function isFull(code){
+return /^[0-9]{8}$/.test(code);
+}
+
+function labeled(){
+return db.filter(r=>r.actual!==null);
+}
+
+function row(a,b){
+
+return `<div class="row">
+<span>${a}</span>
+<span>${b}</span>
+</div>`;
+
+}
+
+function format(n){
+return (n>0?"+":"")+n.toFixed(3);
+}
+
+// ===================================
+// 数据库校验
+// ===================================
 
 function normalize(data){
 
 if(!Array.isArray(data)){
-throw Error("备份格式错误");
+throw Error("数据库必须是数组");
 }
 
 let seen=new Set();
 
 return data.map(r=>{
 
-if(!r||typeof r.code!=="string"||
-!/^[0-9]{8}$/.test(r.code)){
+if(!r||typeof r.code!=="string"){
 throw Error("编号格式错误");
 }
 
-if(seen.has(r.code)){
-throw Error("存在重复编号");
+let code=r.code.toLowerCase().trim();
+
+if(!validCode(code)){
+throw Error("无效编号："+code);
 }
 
-seen.add(r.code);
-
-if(![0,1,null].includes(r.actual)){
-throw Error("结果格式错误");
+if(seen.has(code)){
+throw Error("重复编号："+code);
 }
 
-if(r.score!==null&&
-(!Number.isInteger(r.score)||
-r.score<0||r.score>100)){
-throw Error("评分格式错误");
+seen.add(code);
+
+if(![0,1,2,null].includes(r.actual)){
+throw Error("无效分类");
 }
 
-if(r.actual===null&&r.score===null){
-throw Error("待反馈记录缺少评分");
+let source=["initial","manual","forecast"]
+.includes(r.source)?r.source:"manual";
+
+let scores=null;
+let prediction=null;
+
+if(source==="forecast"){
+
+if(!isFull(code)){
+throw Error("预测记录编号不完整");
+}
+
+if(!Array.isArray(r.scores)||
+r.scores.length!==3||
+!r.scores.every(v=>
+Number.isFinite(v)&&v>=0&&v<=100
+)){
+throw Error("预测分数异常");
+}
+
+if(![0,1,2].includes(r.prediction)){
+throw Error("原始预测异常");
+}
+
+scores=r.scores.slice();
+prediction=r.prediction;
+
+}else if(r.actual===null){
+
+throw Error("待反馈编号缺少预测信息");
+
 }
 
 return {
-code:r.code,
+code,
 actual:r.actual,
-score:r.score,
-seed:r.seed===true,
+scores,
+prediction,
+source,
 time:typeof r.time==="string"?r.time:null
 };
 
 });
+
 }
 
-function load(){
+// ===================================
+// 本地存储
+// ===================================
 
-let raw,backup;
+function loadDB(){
+
+let main;
+let backup;
 
 try{
-raw=localStorage.getItem(KEY);
+
+main=localStorage.getItem(KEY);
 backup=localStorage.getItem(BACKUP);
-}catch(e){
-persistent=false;
-db=initial.slice();
 
-el("storageWarning").textContent=
-"⚠️ 本环境无法访问本地存储，数据仅在本次打开期间有效，请及时导出。";
+}catch(e){
+
+persistent=false;
+db=normalize(INITIAL);
+
+$("warning").textContent=
+"⚠️ 当前环境不允许本地存储，数据只能临时使用。";
 
 return;
+
 }
 
-if(raw===null&&backup===null){
+if(main===null&&backup===null){
 
-db=initial.slice();
+db=normalize(INITIAL);
 
 try{
-localStorage.setItem(KEY,JSON.stringify(db));
+
+localStorage.setItem(
+KEY,JSON.stringify(db)
+);
+
+localStorage.setItem(
+BACKUP,JSON.stringify(db)
+);
+
 }catch(e){
+
 persistent=false;
-el("storageWarning").textContent=
-"⚠️ 无法保存到本机，请及时导出数据。";
+
+$("warning").textContent=
+"⚠️ 无法创建本地数据库，请及时导出数据。";
+
 }
 
 return;
+
 }
 
-for(let text of [raw,backup]){
+for(let text of [main,backup]){
 
 if(text===null)continue;
 
@@ -501,52 +633,51 @@ try{
 
 db=normalize(JSON.parse(text));
 
-if(text===backup&&text!==raw){
+if(text!==main){
 
-el("storageWarning").textContent=
-"⚠️ 已读取备用数据库，请检查最近的样本并导出备份。";
+$("warning").textContent=
+"⚠️ 已从备用数据库恢复，请检查最近记录。";
 
 }
 
 return;
 
 }catch(e){}
-}
-
-db=initial.slice();
-locked=true;
-
-el("storageWarning").textContent=
-"⚠️ 原数据库异常，已保护原数据。当前仅临时展示初始样本，请导入有效备份恢复。";
 
 }
 
-function save(next,restore=false){
+db=normalize(INITIAL);
+protectedDB=true;
+
+$("warning").textContent=
+"⚠️ 原数据库异常，已保护原数据，请导入V6有效备份。";
+
+}
+
+function saveDB(next,restore=false){
 
 try{
-next=normalize(next);
-}catch(e){
-notice("数据无效："+e.message);
-return false;
-}
 
-if(locked&&!restore){
-notice("数据库受保护，请先导入备份");
+next=normalize(next);
+
+if(protectedDB&&!restore){
+
+notice("数据库受保护，请先恢复备份");
+
 return false;
+
 }
 
 if(persistent){
 
-try{
-
-if(locked&&restore){
-
-let old=localStorage.getItem(KEY);
-let oldBackup=localStorage.getItem(BACKUP);
+if(protectedDB){
 
 localStorage.setItem(
 "PTCG_RECOVERY_"+Date.now(),
-JSON.stringify([old,oldBackup])
+JSON.stringify([
+localStorage.getItem(KEY),
+localStorage.getItem(BACKUP)
+])
 );
 
 }else{
@@ -565,183 +696,645 @@ if(localStorage.getItem(KEY)!==text){
 throw Error("写入校验失败");
 }
 
+}
+
+db=next;
+protectedDB=false;
+
+model=train();
+
+weightPage=0;
+
+refresh();
+
+return true;
+
 }catch(e){
 
-notice("保存失败，请导出已有数据并检查存储空间");
+notice("保存失败："+e.message);
+
 return false;
 
 }
 
 }
 
-locked=false;
-db=next;
-model=train();
-refresh();
+// ===================================
+// 数学特征自动生成
+// ===================================
 
-return true;
+function sum(a){
+return a.reduce((s,v)=>s+v,0);
 }
 
-function labeled(){
-return db.filter(r=>r.actual!==null);
+function makeFeatures(code,stage){
+
+let out=[];
+
+function add(group,name,value){
+
+out.push({
+group,
+name,
+value:String(value)
+});
+
 }
 
-function sum(code){
-return code.split("").reduce(
-(a,b)=>a+Number(b),0
+let d=code.split("").map(
+v=>v==="x"?null:Number(v)
 );
-}
 
-function features(code){
+let full=d.every(v=>v!==null);
 
-let s=sum(code);
-let n=Number(code.slice(-4));
+// 每一位数字
 
-return [
-[17,24,28].includes(s),
-n%18===17,
-n%18===0,
-n%5===0,
-code[6]===code[7],
-code.slice(4,6)===code.slice(6,8),
-s===17,
-s===24,
-s===28,
-n%10===0,
-n%25===0,
-n%50===0,
-n%100===0,
-/(.)\1\1/.test(code),
-new Set(code.slice(-4)).size===1,
-n%9===8,
-n%9===0,
-n%2===0
-].map(Number);
+for(let i=0;i<8;i++){
+
+if(d[i]===null)continue;
+
+add("位置","第"+(i+1)+"位",d[i]);
+
+add("奇偶","第"+(i+1)+"位奇偶",d[i]%2);
+
+add("大小","第"+(i+1)+"位大小",d[i]>=5?1:0);
 
 }
 
-function dot(a,b){
-return a.reduce(
-(s,v,i)=>s+v*b[i],0
-);
+// 所有位置组合
+
+for(let i=0;i<8;i++){
+
+if(d[i]===null)continue;
+
+for(let j=i+1;j<8;j++){
+
+if(d[j]===null)continue;
+
+let a=d[i];
+let b=d[j];
+
+let key=(i+1)+"-"+(j+1);
+
+add("位置组合","位置"+key,a+""+b);
+
+add("位置求和","位置和"+key,a+b);
+
+add("位置差值","位置差"+key,Math.abs(a-b));
+
+add("位置乘积","位置积"+key,a*b);
+
+add("位置关系","相同"+key,a===b?1:0);
+
 }
 
-// 自动学习模型
+}
+
+// 连续前缀和尾号
+
+for(let n=1;n<=4;n++){
+
+let prefix=code.slice(0,n);
+
+let suffix=code.slice(-n);
+
+if(!prefix.includes("x")){
+
+add("批次","前"+n+"位",prefix);
+
+}
+
+if(!suffix.includes("x")){
+
+add("尾号","后"+n+"位",suffix);
+
+}
+
+}
+
+// 可完整计算的数字区间
+
+let sections=[
+["整体",0,8],
+["前四",0,4],
+["后四",4,8],
+["前三",0,3],
+["后三",5,8],
+["中间四位",2,6]
+];
+
+for(let item of sections){
+
+let name=item[0];
+
+let a=d.slice(item[1],item[2]);
+
+if(a.includes(null))continue;
+
+let s=sum(a);
+
+let counts=Array(10).fill(0);
+
+for(let v of a)counts[v]++;
+
+let max=Math.max(...a);
+let min=Math.min(...a);
+
+let longest=1;
+let run=1;
+
+for(let i=1;i<a.length;i++){
+
+run=a[i]===a[i-1]?run+1:1;
+
+longest=Math.max(longest,run);
+
+}
+
+add("数字求和",name+"数字和",s);
+
+add("数字平方",name+"平方和",
+sum(a.map(v=>v*v)));
+
+add("数字立方",name+"立方和",
+sum(a.map(v=>v*v*v)));
+
+add("数字乘积",name+"乘积",
+a.reduce((x,v)=>x*v,1));
+
+add("数字根",name+"数字根",
+s===0?0:1+(s-1)%9);
+
+add("数字范围",name+"最大值",max);
+
+add("数字范围",name+"最小值",min);
+
+add("数字范围",name+"跨度",max-min);
+
+add("数字分布",name+"平均值分组",
+Math.floor(s/a.length));
+
+add("数字分布",name+"不同数字数",
+new Set(a).size);
+
+add("数字分布",name+"最大重复数",
+Math.max(...counts));
+
+add("数字分布",name+"连续重复",
+longest);
+
+add("奇偶",name+"奇数数量",
+a.filter(v=>v%2===1).length);
+
+add("奇偶",name+"奇偶结构",
+a.map(v=>v%2).join(""));
+
+add("大小",name+"大小结构",
+a.map(v=>v>=5?1:0).join(""));
+
+let diffs=[];
+
+for(let i=1;i<a.length;i++){
+diffs.push(a[i]-a[i-1]);
+}
+
+add("排列",name+"递增",
+diffs.every(v=>v>0)?1:0);
+
+add("排列",name+"递减",
+diffs.every(v=>v<0)?1:0);
+
+add("排列",name+"等差",
+new Set(diffs).size===1?1:0);
+
+add("排列",name+"镜像",
+a.join("")===a.slice().reverse().join("")?1:0);
+
+add("排列",name+"相邻绝对差和",
+sum(diffs.map(v=>Math.abs(v))));
+
+for(let n=0;n<10;n++){
+
+add("频次",name+"数字"+n+"出现次数",
+counts[n]);
+
+}
+
+}
+
+// 后四位特殊结构
+
+let tail=code.slice(-4);
+
+if(!tail.includes("x")){
+
+let a=tail.split("");
+
+add("特殊结构","AA",
+a[2]===a[3]?1:0);
+
+add("特殊结构","AAA",
+a[1]===a[2]&&a[2]===a[3]?1:0);
+
+add("特殊结构","AAAA",
+new Set(a).size===1?1:0);
+
+add("特殊结构","ABAB",
+a[0]===a[2]&&
+a[1]===a[3]&&
+a[0]!==a[1]?1:0);
+
+add("特殊结构","AABB",
+a[0]===a[1]&&
+a[2]===a[3]&&
+a[0]!==a[2]?1:0);
+
+add("特殊结构","ABBA",
+a[0]===a[3]&&
+a[1]===a[2]&&
+a[0]!==a[1]?1:0);
+
+}
+
+// 自动周期研究
+
+let maxMod=stage>=3?300:
+stage>=2?200:100;
+
+let cycle=[];
+
+if(full){
+
+let front=Number(code.slice(0,4));
+
+let back=Number(code.slice(-4));
+
+cycle.push(["整体周期",Number(code)]);
+
+cycle.push(["差值周期",Math.abs(front-back)]);
+
+add("分段关系","前后求和差",
+sum(d.slice(0,4))-sum(d.slice(4)));
+
+add("分段关系","奇数位置和",
+d[0]+d[2]+d[4]+d[6]);
+
+add("分段关系","偶数位置和",
+d[1]+d[3]+d[5]+d[7]);
+
+add("分段关系","奇偶位置差",
+d[0]+d[2]+d[4]+d[6]-
+d[1]-d[3]-d[5]-d[7]);
+
+}
+
+if(!code.slice(0,4).includes("x")){
+
+cycle.push([
+"前四周期",Number(code.slice(0,4))
+]);
+
+}
+
+if(!tail.includes("x")){
+
+cycle.push(["后四周期",Number(tail)]);
+
+}
+
+for(let [group,n] of cycle){
+
+for(let m=2;m<=maxMod;m++){
+
+add(group,"MOD"+m,n%m);
+
+}
+
+}
+
+// 达到50条完整样本后开启组合学习
+
+if(stage>=1&&full){
+
+let prefix=code.slice(0,2);
+
+let back=Number(tail);
+
+add("批次组合","批次与数字和",
+prefix+"-"+sum(d));
+
+add("批次组合","批次与尾号",
+prefix+"-"+code.slice(-2));
+
+for(let m=2;m<=36;m++){
+
+add("组合周期","批次MOD"+m,
+prefix+"-"+back%m);
+
+}
+
+for(let i=0;i<6;i++){
+
+for(let j=i+1;j<7;j++){
+
+for(let k=j+1;k<8;k++){
+
+add("三位置组合",
+"位置"+(i+1)+(j+1)+(k+1),
+""+d[i]+d[j]+d[k]);
+
+}
+
+}
+
+}
+
+}
+
+// 达到500条完整样本后增加交叉周期
+
+if(stage>=3&&full){
+
+let n=Number(tail);
+
+for(let m=2;m<=20;m++){
+
+for(let k=m+1;k<=25;k++){
+
+add("交叉周期",
+"MOD"+m+"与"+k,
+n%m+"-"+n%k);
+
+}
+
+}
+
+}
+
+return out;
+
+}
+
+// ===================================
+// 三分类自适应权重模型
+// ===================================
+
 function train(){
 
-let data=labeled().map(r=>({
-x:features(r.code),
-y:r.actual
-}));
+let data=labeled();
 
-let count=data.length;
-let rare=data.filter(r=>r.y===1).length;
+let complete=data.filter(
+r=>isFull(r.code)
+).length;
 
-if(count<10||rare<3||count-rare<3){
+let stage=complete>=500?3:
+complete>=200?2:
+complete>=50?1:0;
 
-return {
-active:false,
-weights:original.slice(),
-bias:0
-};
+let fields=new Map();
 
-}
+let totalFeatures=0;
 
-let base=original.map(v=>v/20);
-let w=base.slice();
-let bias=-3;
-
-const lambda=12;
-const rate=0.15/(count+lambda);
-
-for(let epoch=0;epoch<180;epoch++){
-
-let g=w.map(
-(v,i)=>lambda*(v-base[i])
-);
-
-let gb=lambda*(bias+3);
+let classes=[0,0,0];
 
 for(let r of data){
 
-let z=dot(w,r.x)+bias;
-z=Math.max(-30,Math.min(30,z));
+classes[r.actual]++;
 
-let p=1/(1+Math.exp(-z));
-let error=p-r.y;
+let features=makeFeatures(r.code,stage);
 
-for(let i=0;i<w.length;i++){
-g[i]+=error*r.x[i];
-}
+for(let f of features){
 
-gb+=error;
+let key=f.group+"|"+f.name;
 
-}
+if(!fields.has(key)){
 
-for(let i=0;i<w.length;i++){
-w[i]-=rate*g[i];
-}
-
-bias-=rate*gb;
+fields.set(key,{
+group:f.group,
+name:f.name,
+counts:[0,0,0],
+values:new Map()
+});
 
 }
+
+let field=fields.get(key);
+
+field.counts[r.actual]++;
+
+if(!field.values.has(f.value)){
+
+field.values.set(f.value,{
+counts:[0,0,0],
+weights:[0,0,0],
+active:false
+});
+
+totalFeatures++;
+
+}
+
+field.values.get(f.value)
+.counts[r.actual]++;
+
+}
+
+}
+
+let active=[];
+let minSupport=3;
+
+// 每个具体特征值单独学习三个类别的权重
+
+for(let field of fields.values()){
+
+let total=sum(field.counts);
+
+for(let [value,item] of field.values){
+
+let support=sum(item.counts);
+
+// 只启用满足最低出现次数的特征
+// 排除所有样本均相同的无区分度特征
+
+if(
+support<minSupport||
+support===total||
+total<8||
+field.counts.some(v=>v===0)
+){
+continue;
+}
+
+let reliability=support/(support+12);
+
+let weights=[];
+
+for(let y=0;y<3;y++){
+
+let base=(field.counts[y]+1)/(total+3);
+
+let estimate=
+(item.counts[y]+8*base)/
+(support+8);
+
+let w=Math.log(estimate/base);
+
+w=Math.max(-1.5,Math.min(1.5,w));
+
+weights.push(w*reliability);
+
+}
+
+let avg=sum(weights)/3;
+
+weights=weights.map(v=>v-avg);
+
+item.weights=weights;
+item.active=true;
+
+let strength=
+Math.max(...weights)-Math.min(...weights);
+
+active.push({
+group:field.group,
+name:field.name,
+value,
+support,
+weights,
+strength,
+counts:item.counts
+});
+
+}
+
+}
+
+active.sort((a,b)=>b.strength-a.strength);
 
 return {
-active:true,
-weights:w.map(v=>v*20),
-bias:(bias+3)*20
+stage,
+complete,
+classes,
+fields,
+totalFeatures,
+active,
+minSupport
 };
 
 }
 
+// ===================================
+// 三分类预测
+// ===================================
+
 function predict(code){
 
-let raw=dot(
-features(code),model.weights
-)+model.bias;
-
-return Math.round(
-Math.max(0,Math.min(100,raw))
+let features=makeFeatures(
+code,model.stage
 );
 
-}
+let groups=new Map();
 
-function level(score){
+for(let f of features){
 
-if(score>=80)
-return ["🟡 高度疑似稀有","#ffda63"];
+let key=f.group+"|"+f.name;
 
-if(score>=60)
-return ["🟣 偏向稀有","#cc8dff"];
+let field=model.fields.get(key);
 
-if(score>=40)
-return ["🔵 偏向普通","#69bbff"];
+if(!field)continue;
 
-return ["⚪ 普通","#b8c6dc"];
+let item=field.values.get(f.value);
 
-}
+if(!item||!item.active)continue;
 
-function row(a,b){
+if(!groups.has(f.group)){
 
-return `<div class="row">
-<span>${a}</span>
-<span>${b}</span>
-</div>`;
+groups.set(f.group,{
+values:[0,0,0],
+count:0
+});
 
 }
+
+let g=groups.get(f.group);
+
+for(let i=0;i<3;i++){
+
+g.values[i]+=item.weights[i];
+
+}
+
+g.count++;
+
+}
+
+// 分组平均，防止大量相关特征重复加分
+
+let logits=[0,0,0];
+
+for(let g of groups.values()){
+
+for(let i=0;i<3;i++){
+
+logits[i]+=g.values[i]/g.count;
+
+}
+
+}
+
+// 等类别起点，避免把手工挑选的样本比例
+// 错误解释为真实出货概率
+
+let scale=Math.sqrt(
+Math.max(1,groups.size)
+);
+
+logits=logits.map(v=>v/scale);
+
+let max=Math.max(...logits);
+
+let exp=logits.map(
+v=>Math.exp(v-max)
+);
+
+let total=sum(exp);
+
+let scores=exp.map(
+v=>100*v/total
+);
+
+let best=scores.indexOf(
+Math.max(...scores)
+);
+
+return {
+scores,
+prediction:best,
+groupCount:groups.size
+};
+
+}
+
+// ===================================
+// 界面更新
+// ===================================
 
 function page(n){
 
-currentPage=n;
+tab=n;
 
 for(let i=0;i<4;i++){
 
-el("p"+i).hidden=i!==n;
-el("tab"+i).className=i===n?"active":"";
+$("p"+i).hidden=i!==n;
+
+$("tab"+i).className=
+i===n?"active":"";
 
 }
 
 refresh();
+
 window.scrollTo(0,0);
 
 }
@@ -750,71 +1343,99 @@ function refresh(){
 
 let data=labeled();
 
-let rare=data.filter(
-r=>r.actual===1
-).length;
+let n=model.classes;
 
-el("stats").innerHTML=`
+$("stats").innerHTML=`
 <div class="stat">
-<b>${data.length}</b>
-<small>总样本</small>
+<b class="purple">${n[2]}</b>
+<small>💎 最稀有</small>
 </div>
 
 <div class="stat">
-<b class="gold">${rare}</b>
-<small>稀有卡</small>
+<b class="gold">${n[1]}</b>
+<small>🌟 稀有</small>
 </div>
 
 <div class="stat">
-<b class="blue">${data.length-rare}</b>
-<small>普通卡</small>
+<b class="blue">${n[0]}</b>
+<small>⚪ 普通</small>
 </div>`;
 
-if(currentPage===0)renderResults();
-if(currentPage===1)historyView();
-if(currentPage===2)learningView();
-if(currentPage===3)performanceView();
+$("status").textContent=
+"总样本 "+data.length+
+"　完整 "+model.complete+
+"　残缺 "+(data.length-model.complete)+
+"　待反馈 "+(db.length-data.length);
+
+if(tab===0)renderResults();
+if(tab===1)historyView();
+if(tab===2)learningView();
+if(tab===3)performanceView();
 
 }
 
+// ===================================
+// 单个及批量预测
+// ===================================
+
 function scan(){
 
-let text=el("input").value.trim();
+let text=$("input").value.trim();
 
-el("input").blur();
+$("input").blur();
 
 let parts=text.split(/[\s,，、;；]+/);
 
 let codes=[...new Set(
-parts.filter(c=>/^[0-9]{8}$/.test(c))
+parts.filter(isFull)
 )];
 
 if(!codes.length){
-notice("请输入完整的8位数字编号");
+
+notice("请输入有效的8位完整编号");
+
 return;
+
 }
 
 let next=db.slice();
 
+let partial=labeled().filter(
+r=>!isFull(r.code)
+);
+
+let overlap=0;
+
 for(let code of codes){
 
-if(!next.some(r=>r.code===code)){
+if(next.some(v=>v.code===code)){
+continue;
+}
+
+if(partial.some(r=>
+r.code.split("").every(
+(v,i)=>v==="x"||v===code[i]
+)
+)){
+overlap++;
+}
+
+let p=predict(code);
 
 next.push({
-code:code,
+code,
 actual:null,
-score:predict(code),
-seed:false,
+scores:p.scores,
+prediction:p.prediction,
+source:"forecast",
 time:new Date().toISOString()
 });
 
 }
 
-}
-
 if(next.length!==db.length){
 
-if(!save(next))return;
+if(!saveDB(next))return;
 
 }
 
@@ -822,103 +1443,199 @@ current=codes;
 
 renderResults();
 
-let invalid=parts.filter(
-c=>c&&!/^[0-9]{8}$/.test(c)
-).length;
-
 notice(
-"完成检测 "+codes.length+" 个编号"+
-(invalid?"，忽略 "+invalid+" 个无效输入":"")
+"检测完成："+codes.length+"个"+
+(overlap?"，其中"+overlap+"个匹配残缺记录，请核对":"")
 );
+
+}
+
+function resultButtons(code){
+
+return `
+<div class="actions">
+
+<button class="c2"
+onclick="feedback('${code}',2)">
+💎 最稀有
+</button>
+
+<button class="c1"
+onclick="feedback('${code}',1)">
+🌟 稀有
+</button>
+
+<button class="c0"
+onclick="feedback('${code}',0)">
+⚪ 普通
+</button>
+
+</div>`;
 
 }
 
 function renderResults(){
 
-let records=current.map(
+let list=current.map(
 c=>db.find(r=>r.code===c)
 ).filter(Boolean);
 
-records.sort((a,b)=>
-(b.score===null?predict(b.code):b.score)-
-(a.score===null?predict(a.code):a.score)
+list=list.map(r=>{
+
+let p=r.scores?
+{
+scores:r.scores,
+prediction:r.prediction
+}:predict(r.code);
+
+return {r,p};
+
+});
+
+list.sort((a,b)=>
+b.p.scores[2]-a.p.scores[2]
 );
 
 let h="";
 
-for(let r of records){
+for(let item of list){
+
+let r=item.r;
+let p=item.p;
 
 let c=r.code;
 
-let score=r.score===null?
-predict(c):r.score;
+let order=p.scores.slice()
+.sort((a,b)=>b-a);
 
-let [name,color]=level(score);
-
-let n=Number(c.slice(-4));
+let weak=order[0]-order[1]<3;
 
 h+=`
-<div class="card" style="border-color:${color}">
+<div class="card"
+style="border-color:${COLOR[p.prediction]}">
+
 <div class="code">${c}</div>
 
-<div class="score" style="color:${color}">
-${score}<span style="font-size:18px"> 分</span>
+<div class="result"
+style="color:${COLOR[p.prediction]}">
+${LABEL[p.prediction]}
 </div>
 
-<div class="level" style="color:${color}">
-${name}
+<div class="center">
+<span class="tag">
+${weak?"档位差距较小，证据不足":"实验性模型判断"}
+</span>
 </div>
 
-<div class="track">
-<div style="width:${score}%;background:${color}">
-</div>
+<div class="note center">
+三档相对匹配分（非出货概率）
 </div>`;
 
-h+=row("数字之和",sum(c));
+for(let i of [2,1,0]){
+
+h+=row(
+LABEL[i],
+p.scores[i].toFixed(2)+" 分"
+);
+
+h+=`
+<div class="track">
+<div style="width:${p.scores[i]}%;
+background:${COLOR[i]}">
+</div></div>`;
+
+}
+
+h+=row(
+"数字之和",
+sum(c.split("").map(Number))
+);
+
 h+=row("后四位",c.slice(-4));
-h+=row("MOD 18",n%18);
-h+=row("MOD 9",n%9);
+
+h+=row(
+"MOD18",Number(c.slice(-4))%18
+);
 
 h+=`<details>
-<summary>查看符合的数学特征</summary>`;
+<summary>查看当前模型匹配规律</summary>`;
 
-let x=features(c);
+let matched=[];
 
-for(let i=0;i<x.length;i++){
-if(x[i]){
-h+=row(names[i],"✓");
+for(let f of makeFeatures(c,model.stage)){
+
+let field=model.fields.get(
+f.group+"|"+f.name
+);
+
+if(!field)continue;
+
+let v=field.values.get(f.value);
+
+if(!v||!v.active)continue;
+
+matched.push({
+name:f.group+" · "+f.name,
+value:f.value,
+w:v.weights[p.prediction]
+});
+
 }
+
+matched.sort(
+(a,b)=>Math.abs(b.w)-Math.abs(a.w)
+);
+
+for(let f of matched.slice(0,12)){
+
+h+=row(
+f.name+"="+f.value,
+format(f.w)
+);
+
 }
 
-h+=`</details>`;
+h+=`<div class="note">
+展示当前模型中对该档位影响较大的特征。
+原始预测分不会因后续训练改变。
+</div></details>`;
 
 if(r.actual===null){
 
+let possible=labeled().filter(
+x=>!isFull(x.code)&&
+x.code.split("").every(
+(v,i)=>v==="x"||v===c[i]
+)
+);
+
+if(possible.length){
+
+h+=`<div class="note red">
+⚠️ 与残缺记录 ${possible.map(
+x=>x.code
+).join("、")} 匹配。
+如果是同一个样本，请到样本库补全原记录，
+避免重复学习。
+</div>`;
+
+}
+
 h+=`
 <div class="note center">
-请在实际开包后反馈结果
-</div>
-
-<div class="actions">
-<button class="rare"
-onclick="feedback('${c}',1)">
-🌟 稀有卡
-</button>
-
-<button class="normal"
-onclick="feedback('${c}',0)">
-⚪ 普通卡
-</button>
+请选择实际开包结果
 </div>`;
+
+h+=resultButtons(c);
 
 }else{
 
 h+=`
 <div class="note center">
-已记录实际结果：
-${r.actual===1?"🌟 稀有卡":"⚪ 普通卡"}
-<br>
-${r.seed?"初始样本，不计入预测统计":"原始预测分已保留"}
+实际结果：${LABEL[r.actual]}<br>
+${r.source==="forecast"?
+"已锁定原始预测":
+"已知训练样本，不计入预测成绩"}
 </div>`;
 
 }
@@ -927,29 +1644,41 @@ h+="</div>";
 
 }
 
-el("results").innerHTML=h;
+$("results").innerHTML=h;
 
 }
 
-function feedback(code,actual){
+function feedback(code,y){
 
 let r=db.find(v=>v.code===code);
 
 if(!r||r.actual!==null)return;
 
-let next=db.map(v=>
-v.code===code?
-{...v,actual:actual}:v
+let overlap=db.some(
+v=>v.actual!==null&&
+!isFull(v.code)&&
+v.code.split("").every(
+(d,i)=>d==="x"||d===code[i]
+)
 );
 
-if(save(next)){
+if(overlap&&!confirm(
+"该编号与残缺样本匹配。确认这是另外一个独立样本吗？"
+)){
+return;
+}
 
-let correct=(r.score>=60?1:0)===actual;
+let next=db.map(v=>
+v.code===code?{...v,actual:y}:v
+);
+
+if(saveDB(next)){
 
 notice(
 (persistent?"✅ 已保存":"⚠️ 临时记录")+
-" · "+(correct?"预测正确":"预测错误")+
-" · "+(model.active?"模型已更新":"继续积累样本")
+" · "+
+(r.prediction===y?"预测正确":"预测错误")+
+" · 已重新学习"
 );
 
 }
@@ -958,13 +1687,13 @@ notice(
 
 function clearInput(){
 
-el("input").value="";
 current=[];
+$("input").value="";
 renderResults();
 
 }
 
-function showPending(){
+function pending(){
 
 current=db.filter(
 r=>r.actual===null
@@ -978,42 +1707,79 @@ notice("暂无待反馈编号");
 
 }
 
-function edit(code,actual){
+// ===================================
+// 手动录入
+// ===================================
 
-if(!confirm("确认修改该编号的实际结果？")){
+function manualAdd(y){
+
+let code=$("manual").value
+.trim().toLowerCase();
+
+if(!validCode(code)){
+
+notice("需要8位，未知数字用x表示，至少4位已知");
+
 return;
-}
-
-let next=db.map(r=>
-r.code===code?
-{...r,actual:actual}:r
-);
-
-if(save(next)){
-notice("结果已修改，算法已重新计算");
-}
 
 }
 
-function removeRecord(code){
+if(db.some(v=>v.code===code)){
 
-if(!confirm("确认删除编号 "+code+"？")){
+notice("编号已经存在，请修改原记录");
+
 return;
-}
-
-if(save(db.filter(r=>r.code!==code))){
-notice("记录已删除");
-}
 
 }
+
+let next=db.concat([{
+code,
+actual:y,
+prediction:null,
+scores:null,
+source:"manual",
+time:new Date().toISOString()
+}]);
+
+if(saveDB(next)){
+
+$("manual").value="";
+
+notice("✅ 样本已录入，模型已更新");
+
+}
+
+}
+
+// ===================================
+// 样本管理
+// ===================================
 
 function historyView(){
 
-let q=el("search").value.trim();
+let query=$("search").value
+.trim().toLowerCase();
 
-let list=db.slice().reverse().filter(
-r=>r.code.includes(q)
+let filter=$("filter").value;
+
+let list=db.slice().reverse()
+.filter(r=>r.code.includes(query));
+
+if(filter==="partial"){
+
+list=list.filter(r=>!isFull(r.code));
+
+}else if(filter==="pending"){
+
+list=list.filter(r=>r.actual===null);
+
+}else if(filter!=="all"){
+
+list=list.filter(
+r=>r.actual===Number(filter)
 );
+
+}
 
 let h="";
 
@@ -1021,259 +1787,559 @@ for(let r of list){
 
 let c=r.code;
 
-h+=`<div class="card">
+h+=`
+<div class="card">
 <div class="code">${c}</div>`;
 
 h+=row(
 "实际结果",
-r.actual===null?"待反馈":
-r.actual===1?"🌟 稀有":"⚪ 普通"
+r.actual===null?"待反馈":LABEL[r.actual]
 );
 
 h+=row(
-"原始评分",
-r.score===null?"初始样本":r.score+"分"
+"数据完整度",
+isFull(c)?"完整":"残缺"
 );
 
-if(r.score!==null&&r.actual!==null){
+h+=row(
+"记录来源",
+r.source==="initial"?"初始样本":
+r.source==="manual"?"直接录入":"预测反馈"
+);
+
+if(r.prediction!==null){
 
 h+=row(
-"是否预测正确",
-(r.score>=60?1:0)===r.actual?
+"原始预测",
+LABEL[r.prediction]
+);
+
+if(r.actual!==null){
+
+h+=row(
+"预测结果",
+r.actual===r.prediction?
 "✅ 正确":"❌ 错误"
 );
 
 }
 
-if(r.time){
-h+=row(
-"预测时间",
-new Date(r.time).toLocaleString()
-);
 }
-
-h+=`<div class="actions">`;
 
 if(r.actual===null){
 
-h+=`
-<button class="rare small"
-onclick="feedback('${c}',1)">稀有</button>
-
-<button class="normal small"
-onclick="feedback('${c}',0)">普通</button>`;
+h+=resultButtons(c);
 
 }else{
 
 h+=`
-<button class="small"
-onclick="edit('${c}',${1-r.actual})">
-改为${r.actual===1?"普通":"稀有"}
+<details>
+<summary>修正实际分类</summary>
+
+<div class="actions">
+
+<button class="c2"
+onclick="editRecord('${c}',2)">
+最稀有
+</button>
+
+<button class="c1"
+onclick="editRecord('${c}',1)">
+稀有
+</button>
+
+<button class="c0"
+onclick="editRecord('${c}',0)">
+普通
+</button>
+
+</div>
+</details>`;
+
+}
+
+h+='<div class="actions">';
+
+if(!isFull(c)){
+
+h+=`
+<button onclick="completeRecord('${c}')">
+补全编号
 </button>`;
 
 }
 
 h+=`
-<button class="danger small"
-onclick="removeRecord('${c}')">
-删除
+<button class="danger"
+onclick="deleteRecord('${c}')">
+删除记录
 </button>
-</div></div>`;
+</div>
+</div>`;
 
 }
 
-el("history").innerHTML=h||
-'<div class="note">没有找到记录</div>';
+$("history").innerHTML=h||
+'<div class="note">暂无符合条件的记录</div>';
 
 }
+
+function editRecord(code,y){
+
+if(!confirm("确定修改为 "+LABEL[y]+"？")){
+return;
+}
+
+let next=db.map(r=>
+r.code===code?{...r,actual:y}:r
+);
+
+if(saveDB(next)){
+notice("实际结果已修改，模型已重新训练");
+}
+
+}
+
+function deleteRecord(code){
+
+if(!confirm("确定删除 "+code+"？")){
+return;
+}
+
+if(saveDB(db.filter(
+r=>r.code!==code
+))){
+notice("删除成功，模型已更新");
+}
+
+}
+
+function completeRecord(old){
+
+let value=prompt(
+"请输入完整编号："+old
+);
+
+if(!value)return;
+
+let code=value.trim();
+
+if(!isFull(code)){
+
+notice("需要完整8位数字");
+
+return;
+
+}
+
+let match=old.split("").every(
+(v,i)=>v==="x"||v===code[i]
+);
+
+if(!match){
+
+notice("完整编号与原已知数字不一致");
+
+return;
+
+}
+
+let exists=db.find(
+r=>r.code===code
+);
+
+if(exists&&exists.actual!==null){
+
+notice("该完整编号已存在，请核对并删除重复记录");
+
+return;
+
+}
+
+let next=db.filter(
+r=>r.code!==code
+).map(r=>
+
+r.code===old?{...r,code}:r
+
+);
+
+if(saveDB(next)){
+
+notice("编号已补全，模型已重新训练");
+
+}
+
+}
+
+// ===================================
+// 权重学习中心
+// ===================================
 
 function learningView(){
 
-let data=labeled();
-
-let rare=data.filter(
-r=>r.actual===1
-).length;
+let stageNames=[
+"基础自适应学习",
+"组合特征学习",
+"扩展周期学习",
+"高阶交叉学习"
+];
 
 let h=`
 <div class="card">
-<div class="title">🧠 自动学习中心</div>`;
+<div class="title">🧠 自适应学习中心</div>`;
 
 h+=row(
-"当前状态",
-model.active?
-'<span class="green">自动学习中</span>':
-"样本积累中"
+"当前阶段",stageNames[model.stage]
 );
 
-h+=row("有效样本",data.length);
-h+=row("稀有样本",rare);
-h+=row("普通样本",data.length-rare);
-h+=row("待反馈",db.length-data.length);
-h+=row("学习特征",names.length+"项");
+h+=row("有效样本",labeled().length);
+
+h+=row("完整样本",model.complete);
 
 h+=row(
-"基础调整",
-model.bias.toFixed(2)
+"数学特征字段",
+model.fields.size
+);
+
+h+=row(
+"已发现特征值",
+model.totalFeatures
+);
+
+h+=row(
+"已启用特征值",
+model.active.length
+);
+
+h+=row(
+"三分类权重参数槽",
+model.active.length*3
+);
+
+h+=row(
+"最低出现次数",
+model.minSupport
 );
 
 h+=`
 <div class="note">
-至少10个有效样本，且稀有和普通各至少3个后启动学习。
-该条件不代表已达到统计可靠性。
-</div></div>
+发现特征不代表该特征已被证明有效。
+低频特征保留观察，不直接参与评分。
+正权重表示对该档相对有利，负权重相反。
+</div></div>`;
 
-<div class="card">
-<div class="title">动态特征权重</div>
-<div class="note">初始权重 → 当前权重</div>`;
+let groupCount=new Map();
 
-for(let i=0;i<names.length;i++){
+for(let f of model.active){
 
-let w=model.weights[i];
-
-let color=w>=original[i]?"green":"red";
-
-h+=row(
-names[i],
-original[i]+
-' → <span class="'+color+'">'+
-w.toFixed(2)+'</span>'
+groupCount.set(
+f.group,
+(groupCount.get(f.group)||0)+1
 );
 
 }
 
 h+=`
-</div>
 <div class="card">
-<div class="title">特征出现次数</div>
-<div class="note">稀有样本 / 普通样本</div>`;
+<div class="title">已启用特征分类</div>`;
 
-let xs=data.map(r=>({
-x:features(r.code),
-y:r.actual
-}));
+for(let [name,count] of groupCount){
 
-for(let i=0;i<names.length;i++){
-
-let a=xs.filter(
-r=>r.y===1&&r.x[i]
-).length;
-
-let b=xs.filter(
-r=>r.y===0&&r.x[i]
-).length;
-
-h+=row(
-names[i],
-a+" / "+b
-);
+h+=row(name,count+" 项");
 
 }
 
 h+="</div>";
 
-el("learning").innerHTML=h;
+h+=`
+<div class="card">
+<div class="title">动态权重排行榜</div>
+
+<input id="weightSearch"
+placeholder="搜索，例如 MOD18、数字和、尾号"
+oninput="weightPage=0;weightTable()">
+
+<div id="weightTable"></div>
+</div>`;
+
+h+=`
+<div class="card">
+<div class="title">自动扩展计划</div>`;
+
+h+=row("基础周期","MOD2～100");
+h+=row("50条完整样本","开启额外组合");
+h+=row("200条完整样本","周期扩展至200");
+h+=row("500条完整样本","周期扩展至300");
+
+h+=`
+<div class="note">
+所有启用条件只控制候选模型复杂度，
+不代表预测准确率一定提升。
+</div></div>`;
+
+$("learning").innerHTML=h;
+
+weightTable();
 
 }
 
+function weightTable(){
+
+let q=$("weightSearch").value
+.trim().toLowerCase();
+
+let list=model.active.filter(f=>
+(f.group+f.name+"="+f.value)
+.toLowerCase().includes(q)
+);
+
+let size=25;
+
+let pages=Math.max(
+1,Math.ceil(list.length/size)
+);
+
+weightPage=Math.min(
+Math.max(0,weightPage),pages-1
+);
+
+let items=list.slice(
+weightPage*size,
+(weightPage+1)*size
+);
+
+let h=`
+<div class="note">
+共 ${list.length} 项 · 第 ${weightPage+1}/${pages} 页
+</div>
+
+<table>
+<tr>
+<th>特征</th>
+<th>💎</th>
+<th>🌟</th>
+<th>⚪</th>
+<th>次数</th>
+</tr>`;
+
+for(let f of items){
+
+h+=`<tr>
+<td>${f.group}<br>
+${f.name}=${f.value}</td>`;
+
+for(let y of [2,1,0]){
+
+let w=f.weights[y];
+
+h+=`
+<td class="${w>0?"green":w<0?"red":""}">
+${format(w)}
+</td>`;
+
+}
+
+h+=`<td>${f.support}</td></tr>`;
+
+}
+
+h+=`</table>
+
+<div class="actions">
+
+<button onclick="weightPage--;weightTable()">
+上一页
+</button>
+
+<button onclick="weightPage++;weightTable()">
+下一页
+</button>
+
+</div>`;
+
+$("weightTable").innerHTML=h;
+
+}
+
+// ===================================
+// 三分类预测成绩统计
+// ===================================
+
 function pct(a,b){
+
 return b?
 (100*a/b).toFixed(1)+"%":
 "暂无数据";
+
 }
 
 function performanceView(){
 
-let test=db.filter(
-r=>!r.seed&&
+let test=db.filter(r=>
+r.source==="forecast"&&
 r.actual!==null&&
-r.score!==null
+r.prediction!==null
 );
 
-let tp=test.filter(
-r=>r.score>=60&&r.actual===1
-).length;
+let matrix=[
+[0,0,0],
+[0,0,0],
+[0,0,0]
+];
 
-let tn=test.filter(
-r=>r.score<60&&r.actual===0
-).length;
+for(let r of test){
 
-let fp=test.filter(
-r=>r.score>=60&&r.actual===0
-).length;
+matrix[r.prediction] [r.actual]++;
 
-let fn=test.filter(
-r=>r.score<60&&r.actual===1
+}
+
+let correct=test.filter(
+r=>r.actual===r.prediction
 ).length;
 
 let h=`
 <div class="card">
-<div class="title">📊 预测效果统计</div>`;
+<div class="title">📊 独立预测统计</div>`;
 
-h+=row("累计预测",test.length);
-h+=row("预测正确",tp+tn);
-h+=row("预测错误",fp+fn);
-h+=row("综合准确率",pct(tp+tn,test.length));
-h+=row("稀有预测命中率",pct(tp,tp+fp));
-h+=row("稀有卡识别率",pct(tp,tp+fn));
-h+=row("实际稀有比例",pct(tp+fn,test.length));
+h+=row("累计反馈预测",test.length);
+h+=row("正确预测",correct);
+h+=row("错误预测",test.length-correct);
+h+=row("综合准确率",pct(correct,test.length));
 
 h+=row(
 "全部猜普通准确率",
-pct(tn+fp,test.length)
+pct(
+test.filter(r=>r.actual===0).length,
+test.length
+)
+);
+
+let actualCounts=[0,1,2].map(y=>
+test.filter(r=>r.actual===y).length
+);
+
+h+=row(
+"永远猜最多类别",
+pct(Math.max(...actualCounts),test.length)
+);
+
+h+="</div>";
+
+for(let y of [2,1,0]){
+
+let hit=matrix[y] [y];
+
+let predicted=sum(matrix[y]);
+
+let actual=sum(
+matrix.map(r=>r[y])
 );
 
 h+=`
-</div>
 <div class="card">
-<div class="title">详细预测结果</div>`;
+<div class="title"
+style="color:${COLOR[y]}">
+${LABEL[y]}
+</div>`;
 
-h+=row("预测稀有 → 实际稀有",tp);
-h+=row("预测稀有 → 实际普通",fp);
-h+=row("预测普通 → 实际稀有",fn);
-h+=row("预测普通 → 实际普通",tn);
+h+=row("实际出现",actual);
 
-h+=`
-<div class="note">
-仅统计先预测再记录实际结果的样本。
-初始样本不计入预测成绩。
-</div></div>`;
+h+=row("预测出现",predicted);
 
-el("performance").innerHTML=h;
+h+=row("正确识别",hit);
+
+h+=row(
+"预测命中率",
+pct(hit,predicted)
+);
+
+h+=row(
+"实际识别率",
+pct(hit,actual)
+);
+
+h+="</div>";
 
 }
 
-function exportData(){
+h+=`
+<div class="card">
+<div class="title">三分类预测矩阵</div>
 
-el("backupArea").hidden=false;
+<table>
 
-el("backupText").value=JSON.stringify({
-version:5,
+<tr>
+<th>预测＼实际</th>
+<th>💎</th>
+<th>🌟</th>
+<th>⚪</th>
+</tr>`;
+
+for(let i of [2,1,0]){
+
+h+=`<tr>
+<td>${LABEL[i]}</td>
+<td>${matrix[i] [2]}</td>
+<td>${matrix[i] [1]}</td>
+<td>${matrix[i] [0]}</td>
+</tr>`;
+
+}
+
+h+=`
+</table>
+
+<div class="note">
+仅统计先预测再反馈的完整编号。
+初始样本、直接录入样本及残缺样本不参与盲测。
+</div>
+</div>`;
+
+$("performance").innerHTML=h;
+
+}
+
+// ===================================
+// 数据导出与导入
+// ===================================
+
+function exportDB(){
+
+$("backupArea").hidden=false;
+
+$("backupText").value=JSON.stringify({
+version:6,
+exported:new Date().toISOString(),
 data:db
 });
 
-el("backupText").focus();
-el("backupText").select();
+$("backupText").focus();
+$("backupText").select();
 
-notice("请复制备份并保存到备忘录");
+notice("请选择复制数据并保存到备忘录");
 
 }
 
 function openImport(){
 
-el("backupArea").hidden=false;
-el("backupText").value="";
-el("backupText").focus();
+$("backupArea").hidden=false;
+
+$("backupText").value="";
+
+$("backupText").focus();
 
 }
 
-async function copyData(){
+async function copyDB(){
 
-let box=el("backupText");
+let box=$("backupText");
 
 try{
 
-await navigator.clipboard.writeText(box.value);
+await navigator.clipboard.writeText(
+box.value
+);
 
 notice("✅ 已复制到剪贴板");
 
@@ -1282,43 +2348,47 @@ notice("✅ 已复制到剪贴板");
 box.focus();
 box.select();
 
-notice("请长按文本并选择复制");
+notice("请长按文本并手动复制");
 
 }
 
 }
 
-function importData(){
+function importDB(){
 
 try{
 
 let raw=JSON.parse(
-el("backupText").value.trim()
+$("backupText").value.trim()
 );
 
-let incoming=normalize(
-Array.isArray(raw)?raw:raw.data
-);
+if(!raw||raw.version!==6){
+
+throw Error("请使用V6.0三分类备份");
+
+}
+
+let incoming=normalize(raw.data);
 
 if(!confirm(
-"将使用备份中的 "+incoming.length+
-" 条记录替换当前样本，请先确认已经备份当前数据。"
+"将使用"+incoming.length+
+"条备份记录替换当前数据库，请确认已备份原数据。"
 )){
 return;
 }
 
-if(save(incoming,true)){
+if(saveDB(incoming,true)){
 
 current=[];
 
-el("storageWarning").textContent=
-persistent?"":"当前数据仅临时保存";
+$("backupArea").hidden=true;
 
-el("backupArea").hidden=true;
+$("warning").textContent=
+persistent?"":"当前环境仅临时存储数据";
 
 refresh();
 
-notice("✅ 数据导入成功");
+notice("✅ 导入成功，学习模型已重建");
 
 }
 
@@ -1330,11 +2400,25 @@ notice("导入失败："+e.message);
 
 }
 
-load();
+// ===================================
+// 程序启动
+// ===================================
+
+try{
+
+loadDB();
+
 model=train();
+
 page(0);
 
-</script>
+}catch(e){
 
+$("warning").textContent=
+"程序启动异常："+e.message;
+
+}
+
+</script>
 </body>
 </html>
